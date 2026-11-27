@@ -154,6 +154,14 @@ a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .badge strong{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em;margin:3px 0 2px;font-variant-numeric:tabular-nums}
 .badge::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%) 0 0/250% 100%;animation:shine 3.5s ease-in-out 3s infinite}
 
+.badge.blk{background:linear-gradient(150deg,#2A0A18,#0E0408);box-shadow:0 10px 20px -10px rgba(14,4,8,.9),inset 0 0 0 1px rgba(255,120,170,.35)}
+.badge.blk svg{width:24px;height:24px;margin:0 auto 3px;display:block;fill:url(#fl);animation:flick 1.4s ease-in-out infinite alternate;transform-origin:50% 90%}
+.badge.blk strong{font-size:16px;letter-spacing:.04em;margin:0 0 2px;color:#fff}
+.badge.blk small{color:#FF9DC3}
+@keyframes flick{0%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.08,1.14) rotate(2deg)}100%{transform:scale(.96,1.04) rotate(-1deg)}}
+.ico.tk{background:linear-gradient(150deg,#1A0A12,#000);box-shadow:0 8px 16px -8px rgba(0,0,0,.8)}
+.ico.tk svg{filter:drop-shadow(1.5px 1px 0 #FE2C55) drop-shadow(-1.5px -1px 0 #25F4EE)}
+
 /* redes */
 .soc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .soc a{display:flex;align-items:center;gap:11px;min-height:62px;padding:10px 14px;border-radius:18px;color:#fff;
@@ -247,7 +255,11 @@ footer .logo{width:120px;animation:none;clip-path:none;background:#fff;opacity:.
     yt: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8ZM10 15V9l5.2 3L10 15Z"/></svg>'
   };
 
+  const FLAME = '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F4478A"/><stop offset=".6" stop-color="#FF8DB8"/><stop offset="1" stop-color="#FFE0EC"/></linearGradient></defs><path d="M12 2c.6 3-1.2 4.8-2.6 6.4C8 10 7 11.6 7 14a5 5 0 0 0 10 0c0-1.7-.7-3.1-1.6-4.2-.2 1.3-.9 2.2-1.9 2.6.4-2.9-.2-6.6-1.5-10.4Z"/></svg>';
   const LINKS = [
+    { ico:I.tt, icoCls:"tk", t:"Live na TikTok Shop", s:"Clique e acompanhe nossa live ao vivo",
+      end:'<span class="badge blk">' + FLAME + '<strong>BLACK</strong><small>OFERTAS</small></span>',
+      url:"https://www.tiktok.com/@portieroficial/live" },
     { ico:I.bag, t:"Loja oficial", s:"Ofertas em toda a loja",
       end:'<span class="badge"><small>ATÉ</small><strong>35%</strong><small>OFF</small></span>',
       url:"https://loja.portier.com.br/?" + UTM },
@@ -272,7 +284,7 @@ footer .logo{width:120px;animation:none;clip-path:none;background:#fff;opacity:.
 
   document.getElementById("links").innerHTML = LINKS.map((l, i) =>
     '<a class="link in" style="animation-delay:' + (1.75 + i * 0.1) + 's" href="' + l.url + '" target="_blank" rel="noopener">' +
-      '<span class="ico">' + l.ico + '</span>' +
+      '<span class="ico ' + (l.icoCls||"") + '">' + l.ico + '</span>' +
       '<span><b>' + l.t + '</b><span class="s">' + l.s + '</span></span>' +
       (l.end || I.arr) +
     '</a>').join("");
